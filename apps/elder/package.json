@@ -28,7 +28,7 @@
     "expo-haptics": "56.0.3",
     "expo-intent-launcher": "~56.0.4",
     "expo-location": "~56.0.18",
-    "expo-notifications": "~56.0.18",
+    "expo-notifications": "~58.1.12",
     "expo-secure-store": "56.0.4",
     "expo-sqlite": "56.0.5",
     "expo-task-manager": "56.0.0",
