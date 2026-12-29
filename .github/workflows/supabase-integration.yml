@@ -8,11 +8,11 @@ jobs:
   supabase-local-reset:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 20
-      - uses: supabase/setup-cli@v1
+          node-version: 22
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
         with:
           version: latest
       - run: corepack enable
@@ -31,10 +31,10 @@ jobs:
       HAVEN_TEST_UNRELATED_JWT: ${{ secrets.HAVEN_TEST_UNRELATED_JWT }}
       HAVEN_TEST_ELDER_ID: ${{ secrets.HAVEN_TEST_ELDER_ID }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 20
+          node-version: 22
       - run: corepack enable
       - run: corepack pnpm install --frozen-lockfile
       - id: secrets_gate

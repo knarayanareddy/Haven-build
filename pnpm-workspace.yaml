@@ -4,6 +4,10 @@ packages:
 overrides:
   "@xmldom/xmldom": ">=0.8.13"
   semver: ">=7.5.2"
+  "cross-spawn@7": "7.1.2"
+  "node-forge": "1.6.0"
+  "ws@7": "7.5.16"
+  "ws@8": "8.23.4"
 packageExtensions:
   "babel-preset-expo@10.0.2":
     dependencies:
