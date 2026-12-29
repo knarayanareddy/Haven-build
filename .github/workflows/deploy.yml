@@ -28,13 +28,13 @@ jobs:
       has_production: ${{ steps.check_secrets.outputs.has_production }}
       production_enabled: ${{ steps.check_secrets.outputs.production_enabled }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
         with:
           version: latest
       - run: corepack enable
@@ -62,7 +62,7 @@ jobs:
           if [ -n "$floating" ]; then exit 1; fi
 
       - name: 5) Check for hardcoded secrets
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@de08ba546b29b41af0a67d8eb5e2e85f60182a3c # main
         with:
           path: ./
           extra_args: --only-verified
@@ -105,11 +105,11 @@ jobs:
       SUPABASE_PROJECT_ID: ${{ secrets.STAGING_PROJECT_ID }}
       SUPABASE_DB_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
         with:
           version: latest
       - run: corepack enable
@@ -135,7 +135,7 @@ jobs:
         run: HAVEN_LIVE_RLS=1 corepack pnpm run test:integration:live
 
       - name: Setup k6 Load Testing CLI
-        uses: grafana/setup-k6-action@v1
+        uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1
 
       - name: 4) Run abbreviated load test (100 users, 60 seconds)
         env:
@@ -163,11 +163,11 @@ jobs:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       SLACK_PROD_WEBHOOK_URL: ${{ secrets.SLACK_PROD_WEBHOOK_URL }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
         with:
           version: latest
       - run: corepack enable
@@ -184,7 +184,7 @@ jobs:
 
       - name: Setup Expo & EAS CLI
         if: ${{ env.EXPO_TOKEN != '' && env.EXPO_PUBLIC_SUPABASE_URL != '' && env.EXPO_PUBLIC_SUPABASE_ANON_KEY != '' }}
-        uses: expo/expo-github-action@v8
+        uses: expo/expo-github-action@c7b66a9c327a43a8fa7c0158e7f30d6040d2481e # v8
         with:
           eas-version: latest
           token: ${{ env.EXPO_TOKEN }}
@@ -231,14 +231,14 @@ jobs:
 
       - name: Setup Sentry CLI
         if: ${{ env.SENTRY_AUTH_TOKEN != '' }}
-        uses: getsentry/action-release@v1
+        uses: getsentry/action-release@a74facf8a080ecbdf1cb355f16743530d712abb7 # v1
         with:
           environment: production
           version: ${{ env.RELEASE_TAG }}
 
       - name: 3) Notify Team in Slack / Teams (Successful General Availability)
         if: ${{ env.SLACK_PROD_WEBHOOK_URL != '' }}
-        uses: slackapi/slack-github-action@v1.24.0
+        uses: slackapi/slack-github-action@e28cf165c92ffef168d23c5c9000cffc8a25e117 # v1.24.0
         with:
           payload: |
             {
@@ -282,7 +282,7 @@ jobs:
     steps:
       - name: 6) Block Deployment + Notify Team
         if: ${{ env.SLACK_PROD_WEBHOOK_URL != '' }}
-        uses: slackapi/slack-github-action@v1.24.0
+        uses: slackapi/slack-github-action@e28cf165c92ffef168d23c5c9000cffc8a25e117 # v1.24.0
         with:
           payload: |
             {

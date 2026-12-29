@@ -46,13 +46,18 @@ const EFFECT_REACT = `
 `;
 
 function seedDb() {
+  // fn-screen-data only returns reminders from today onward, so the fixture must be
+  // relative to the clock instead of a fixed date that expires.
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
+  const reminderTime = `${today}T08:00:00.000Z`;
   return createMockDb({
     tables: {
       screen_schemas: [],
       medication_reminders: [{
         id: 'reminder-1',
         elder_id: ELDER,
-        scheduled_time: '2026-10-31T08:00:00.000Z',
+        scheduled_time: reminderTime,
         status: 'gepland',
         medications: { name_nl: 'Metformine', name_en: 'Metformin', dose_description_nl: '500 mg', dose_description_en: '500 mg' },
       }],
@@ -83,7 +88,7 @@ function seedDb() {
         elder_id: ELDER,
         title_nl: 'Water drinken',
         title_en: 'Drink water',
-        due_date: '2026-10-31',
+        due_date: today,
         completed: false,
       }],
       pending_confirmations: [{
@@ -100,8 +105,8 @@ function seedDb() {
         id: 'visit-1',
         elder_id: ELDER,
         carer_id: 'carer-1',
-        visit_date: '2026-10-30',
-        check_in_time: '2026-10-30T09:00:00.000Z',
+        visit_date: today,
+        check_in_time: `${today}T09:00:00.000Z`,
         observations_nl: 'Goede dag gehad',
         deleted_at: null,
       }],
