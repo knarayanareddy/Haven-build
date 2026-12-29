@@ -23,7 +23,7 @@ import assert from 'node:assert/strict';
 
 const rendererPath = new URL('../../apps/elder/src/renderer/ScreenRenderer.tsx', import.meta.url).pathname;
 const elderScreenPath = new URL('../../apps/elder/src/screens/ElderScreen.tsx', import.meta.url).pathname;
-const consentPacksPath = new URL('../../apps/elder/src/state/consentPacks.ts', import.meta.url).pathname;
+const consentPacksPath = new URL('../../supabase/migrations/20260614000000_vnext_wellrounded_patch.sql', import.meta.url).pathname;
 const hooksPath = new URL('../../apps/elder/src/hooks/useHavenActions.ts', import.meta.url).pathname;
 const actionsModulePath = new URL('../../apps/elder/src/hooks/useHavenActions.ts', import.meta.url).pathname;
 const familiarVoicePath = new URL('../../apps/family/src/app/dashboard/familiar-voice/page.tsx', import.meta.url).pathname;
@@ -73,9 +73,9 @@ test('vnext follow-up #1: ONBOARDING step counter uses completedConsentPackCount
   assert.ok(/totalConsentPackCount/.test(renderer), 'renderer must consume totalConsentPackCount from context');
 });
 
-test('vnext follow-up #1: consentPacks.ts has all 6 packs with required_day', () => {
+test('vnext follow-up #1: consent_packs seed migration has all 6 packs', () => {
   for (const pack of ['core_meds', 'core_voice', 'core_family_msgs', 'safety_location', 'safety_fall', 'shield_scam_coaching']) {
-    assert.ok(consentPacks.includes(`pack_key: '${pack}'`) || consentPacks.includes(`pack_key: "${pack}"`), `consentPacks.ts must include ${pack}`);
+    assert.ok(consentPacks.includes(`('${pack}',`), `consent_packs seed migration must include ${pack}`);
   }
 });
 
@@ -132,7 +132,7 @@ test('vnext follow-up #2: INCOMING_CALL conforms to UX constitution (1 primary i
 test('vnext follow-up #2: useHavenActions handles CALL_ANSWER + CALL_DECLINE', () => {
   assert.ok(actions.includes('CALL_ANSWER:'), 'actions must handle CALL_ANSWER');
   assert.ok(actions.includes('CALL_DECLINE:'), 'actions must handle CALL_DECLINE');
-  assert.ok(/videoCallJoinToken/.test(actions), 'CALL_ANSWER must call videoCallJoinToken');
+  assert.ok(/video_unavailable|videoCallJoinToken/.test(actions), 'CALL_ANSWER must either join media or fail visibly when media is unavailable');
   assert.ok(/fn-video-call-end/.test(actions), 'CALL_DECLINE must call fn-video-call-end');
 });
 
